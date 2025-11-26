@@ -1,73 +1,56 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStaticNavigation, StaticParamList } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Platform } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { Explore } from './screens/Explore';
-import { Home } from './screens/Home';
-import { NotFound } from './screens/NotFound';
+import NewsFeed from "./screens/NewsFeed";
+import Signup from "./screens/Signup";
+import SetPin from "./screens/SetPin";
+import ConfirmPin from "./screens/ConfirmPin";
+import Login from "./screens/Login";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
+export type RootStackParamList = {
+  SignUp: undefined;
+  SetPin: undefined;
+  ConfirmPin: { pin: string };
+  FaceIdPermission: undefined;
+  Login: undefined;
+  NewsFeed: undefined;
+};
 
-const HomeTabs = createBottomTabNavigator({
-  screens: {
-    Home: {
-      screen: Home,
-      options: {
-        headerShown: false,
-        tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-      },
-    },
-    Explore: {
-      screen: Explore,
-      options: {
-        headerShown: false,
-        tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-      },
-    },
-  },
-  screenOptions: {
-    headerShown: false,
-    tabBarButton: HapticTab,
-    tabBarBackground: TabBarBackground,
-    tabBarStyle: Platform.select({
-      ios: {
-        // Use a transparent background on iOS to show the blur effect
-        possition: 'absolute',
-      },
-      default: {},
-    }),
-  },
-});
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
-const RootStack = createNativeStackNavigator({
-  screens: {
-    HomeTabs: {
-      screen: HomeTabs,
-      options: {
-        headerShown: false,
-      },
-    },
-    NotFound: {
-      screen: NotFound,
-      options: {
-        title: '404',
-      },
-      linking: {
-        path: '*',
-      },
-    },
-  },
-});
+function RootStack({
+  initialRouteName,
+}: {
+  initialRouteName: keyof RootStackParamList;
+}) {
+  return (
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      initialRouteName={initialRouteName}
+    >
+      {/* Sign-up flow */}
+      <Stack.Screen name="SignUp" component={Signup} />
+      <Stack.Screen name="SetPin" component={SetPin} />
+      <Stack.Screen name="ConfirmPin" component={ConfirmPin} />
 
-export const Navigation = createStaticNavigation(RootStack);
+      {/* Login flow */}
+      <Stack.Screen name="Login" component={Login} />
 
-type RootStackParamList = StaticParamList<typeof RootStack>;
+      {/* App flow */}
+      <Stack.Screen name="NewsFeed" component={NewsFeed} />
+    </Stack.Navigator>
+  );
+}
 
-declare global {
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
+interface NavigationProps {
+  onReady?: () => void;
+  initialRouteName: keyof RootStackParamList;
+}
+
+export function Navigation({ onReady, initialRouteName }: NavigationProps) {
+  return (
+    <NavigationContainer onReady={onReady}>
+      <RootStack initialRouteName={initialRouteName} />
+    </NavigationContainer>
+  );
 }
