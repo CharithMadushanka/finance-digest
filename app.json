@@ -15,7 +15,8 @@
       "adaptiveIcon": {
         "foregroundImage": "src/assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.charithwm.financedigest"
     },
     "web": {
       "favicon": "src/assets/images/favicon.png"
@@ -25,10 +26,16 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#ffffff",
-          "image": "src/assets/images/splash-icon.png"
+          "backgroundColor": "#553C9A",
+          "image": "src/assets/images/splash-icon.png",
+          "imageWidth": 134
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c55c07ec-1765-486b-b35f-04fb4fe13924"
+      }
+    }
   }
 }

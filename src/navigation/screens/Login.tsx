@@ -56,7 +56,7 @@ export default function SetPin() {
                 onPress={() => inputRef.current?.focus()}
               >
                 <Typography style={styles.pin}>
-                  {pin.length >= item ? pin[item - 1] : "-"}
+                  {pin.length >= item ? "•" : "-"}
                 </Typography>
               </TouchableOpacity>
             ))}
